@@ -106,10 +106,10 @@ The `.gitignore` excludes `intruder_captures/`, the trained face model, generate
 - **Project Guide:** `[Name of Project Guide]`
 - **Team Members:**
   - Sanskar Ganesh Pawar (`J-30`)
-  - `[Teammate 2 Name]` (`[Roll No. 2]`)
-  - `[Teammate 3 Name]` (`[Roll No. 3]`)
-  - `[Teammate 4 Name]` (`[Roll No. 4]`)
-  - `[Teammate 5 Name]` (`[Roll No. 5]`)
+  - Adiraj Kanke (`29`)
+  - Sarth Shete (`31`)
+  - Ebba (`32`)
+  - Ajay Bhargude (`33`)
 
 ## License
 
