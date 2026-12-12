@@ -214,6 +214,10 @@ tempCodeRunnerFile.py
 # PyPI configuration file
 .pypirc
 
+# Local biometric training data and captured surveillance evidence
+faces/
+evidence/
+
 # Marimo
 marimo/_static/
 marimo/_lsp/
