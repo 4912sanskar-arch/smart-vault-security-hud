@@ -145,7 +145,7 @@ void printLog() {
     const uint16_t currentAge = nextSequence - current.sequence;
     int8_t position = i - 1;
     while (position >= 0 &&
-           static_cast<uint16_t>(nextSequence - records[position].sequence) <
+           static_cast<uint16_t>(nextSequence - records[position].sequence) >
                currentAge) {
       records[position + 1] = records[position];
       --position;
