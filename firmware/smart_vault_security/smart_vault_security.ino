@@ -130,14 +130,30 @@ void printStatus() {
 void printLog() {
   Serial.print(F("LOG_BEGIN,"));
   Serial.println(eventCount);
-  const uint8_t oldest = (eventIndex + EVENT_CAPACITY - eventCount) % EVENT_CAPACITY;
-  for (uint8_t i = 0; i < eventCount; ++i) {
-    const uint8_t slot = (oldest + i) % EVENT_CAPACITY;
+  EventRecord records[EVENT_CAPACITY];
+  uint8_t recordCount = 0;
+  for (uint8_t slot = 0; slot < EVENT_CAPACITY; ++slot) {
     EventRecord record;
     EEPROM.get(EVENT_DATA_ADDRESS + slot * sizeof(EventRecord), record);
     if (!validRecord(record)) {
       continue;
     }
+    records[recordCount++] = record;
+  }
+  for (uint8_t i = 1; i < recordCount; ++i) {
+    const EventRecord current = records[i];
+    const uint16_t currentAge = nextSequence - current.sequence;
+    int8_t position = i - 1;
+    while (position >= 0 &&
+           static_cast<uint16_t>(nextSequence - records[position].sequence) <
+               currentAge) {
+      records[position + 1] = records[position];
+      --position;
+    }
+    records[position + 1] = current;
+  }
+  for (uint8_t i = 0; i < recordCount; ++i) {
+    const EventRecord &record = records[i];
     Serial.print(F("LOG,"));
     Serial.print(record.uptime);
     Serial.print(',');
